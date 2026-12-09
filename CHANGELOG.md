@@ -1,5 +1,12 @@
 # @fungi.computer/workflows-wire
 
+## 0.7.48
+
+### Patch Changes
+
+- @fungi.computer/agar@0.38.3
+  - @fungi.computer/braid@0.6.47
+
 ## 0.7.47
 
 ### Patch Changes
