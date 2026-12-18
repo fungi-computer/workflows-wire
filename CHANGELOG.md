@@ -1,5 +1,20 @@
 # @fungi.computer/workflows-wire
 
+## 0.7.84
+
+### Patch Changes
+
+- Changes since 0.7.83:
+
+  - fix(oyster): share package staging and preserve setup failures
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/agar@0.45.2
+  - @fungi.computer/braid@0.8.0
+  - @fungi.computer/puffball@0.26.0
+
 ## 0.7.83
 
 ### Patch Changes
