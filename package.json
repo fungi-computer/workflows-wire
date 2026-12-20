@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/workflows-wire",
-  "version": "0.7.99",
+  "version": "0.7.100",
   "author": "Levi <levi@technomancy.dev>",
   "private": false,
   "description": "Workflow run ids and generic graph wire contract shared by Hub and the Trellis App",
@@ -18,7 +18,7 @@
     "smoke": "node test/stranger/runtime.mjs"
   },
   "dependencies": {
-    "@fungi.computer/braid": "0.9.2",
+    "@fungi.computer/braid": "0.9.3",
     "@fungi.computer/cairn": "0.1.1",
     "@fungi.computer/puffball": "0.26.4",
     "effect": "4.0.2",
