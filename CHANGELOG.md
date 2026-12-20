@@ -1,5 +1,22 @@
 # @fungi.computer/workflows-wire
 
+## 0.7.105
+
+### Patch Changes
+
+- Changes since 0.7.104:
+
+  - fix(tooling): pack each package once for every stranger proof
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/agar@0.46.3
+  - @fungi.computer/braid@0.9.8
+  - @fungi.computer/cairn@0.1.2
+  - @fungi.computer/puffball@0.26.7
+
 ## 0.7.104
 
 ### Patch Changes
