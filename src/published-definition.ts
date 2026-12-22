@@ -32,11 +32,11 @@ export type WorkflowPublishedReader = Readonly<{
 export function createWorkflowPublishedDefinitionPort(
   createReader: (
     git: WorkflowPublishedDefinitionContext["git"],
-  ) => WorkflowPublishedReader,
+  ) => WorkflowPublishedReader | Promise<WorkflowPublishedReader>,
 ): PublishedDefinitionPort<WorkflowPublishedDefinitionContext> {
   return {
     async resolve({ git }, selector) {
-      const reader = createReader(git);
+      const reader = await createReader(git);
       const published = await reader.published(selector.workflowId, selector);
       return published === null
         ? null

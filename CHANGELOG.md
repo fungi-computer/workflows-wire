@@ -1,5 +1,19 @@
 # @fungi.computer/workflows-wire
 
+## 0.7.115
+
+### Patch Changes
+
+- Changes since 0.7.114:
+
+  - perf(hub): load git and openrouter catalog code on first use
+  - perf(hub): load git and openrouter catalog code on first use
+
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/agar@0.49.0
+  - @fungi.computer/braid@0.9.18
+
 ## 0.7.114
 
 ### Patch Changes
