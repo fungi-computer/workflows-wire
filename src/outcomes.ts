@@ -1,5 +1,8 @@
 import * as z from "zod";
 import { appCapabilityIds } from "@fungi.computer/puffball";
+import { gitSha1Schema } from "@fungi.computer/puffball/git-representation";
+import { bindingsSelectionSchema } from "@fungi.computer/braid/git-access";
+import { runDeliverySchema } from "./trigger-contracts.js";
 
 /** Lowercase Workflow slug used by library files and host commands. */
 export const workflowIdSchema = z.string().regex(/^[a-z0-9][a-z0-9-]{0,62}$/);
@@ -270,6 +273,17 @@ export const scheduleResumeReplySchema = z.lazy(() =>
     denied,
   ]),
 );
+/**
+ * What a registration was switched on with. A host that predates these fields
+ * leaves them out; `delivery` is told only to the member who switched it on.
+ */
+const armedWith = {
+  /** Published commit this registration starts; later versions do not move it. */
+  commit: gitSha1Schema.optional(),
+  /** App installation chosen for each alias of that version. */
+  bindings: z.lazy(() => bindingsSelectionSchema).optional(),
+  delivery: runDeliverySchema.optional(),
+};
 /** One bounded installation page; continue strictly after nextCursor. */
 export const schedulesReplySchema = z.lazy(() =>
   z.union([
@@ -277,7 +291,7 @@ export const schedulesReplySchema = z.lazy(() =>
       /** Schedule-trigger registrations visible to this invocation. */
       schedules: z
         .array(
-          z.strictObject({
+          z.object({
             /** Identity of the schedule registration. */
             scheduleId: id,
             /** Installation owning the Workflow schedule and its control door. */
@@ -297,6 +311,7 @@ export const schedulesReplySchema = z.lazy(() =>
             state: z.enum(["active", "paused", "cancelled", "finished"]),
             /** Latest scheduling failure, or null when absent. */
             lastError: z.string().nullable(),
+            ...armedWith,
           }),
         )
         .max(100),
@@ -412,7 +427,7 @@ export const eventTriggersReplySchema = z.lazy(() =>
     z.strictObject({
       /** Event-trigger registrations visible to this invocation. */
       eventTriggers: z.array(
-        z.strictObject({
+        z.object({
           /** Identity of the event registration. */
           eventTriggerId: id,
           /** Workflow whose published trigger was armed. */
@@ -427,6 +442,7 @@ export const eventTriggersReplySchema = z.lazy(() =>
           state: z.enum(["active", "paused"]),
           /** Latest event-trigger failure, or null when absent. */
           lastError: z.string().nullable(),
+          ...armedWith,
         }),
       ),
     }),

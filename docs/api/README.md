@@ -482,6 +482,15 @@ Published document identified by Workflow, version, commit and content digest.
 const saveReply: ZodUnion<readonly [ZodObject<{
   kind: ZodLiteral<"saved">;
   revision: ZodNumber;
+  issues: ZodOptional<ZodArray<ZodLazy<ZodObject<{
+     code: ZodString;
+     message: ZodString;
+     graph: ZodOptional<ZodString>;
+     node: ZodOptional<ZodString>;
+     trigger: ZodOptional<ZodString>;
+     port: ZodOptional<ZodString>;
+     edge: ZodOptional<ZodNumber>;
+  }, $strip>>>>;
 }, $strict>, ZodObject<{
   kind: ZodLiteral<"conflict">;
   current: ZodNullable<ZodObject<{
@@ -517,7 +526,8 @@ const saveReply: ZodUnion<readonly [ZodObject<{
 }, $strict>]>;
 ```
 
-Draft save result, including revision conflict or validation issues.
+Draft save result. An incomplete draft is saved too, with the `issues` that stop
+it from being published or run; `invalid` was not a storable draft.
 
 ---
 
@@ -1802,50 +1812,35 @@ cadence.
 ### schedulesReplySchema
 
 ```ts
-const schedulesReplySchema: ZodLazy<
-  ZodUnion<
-    readonly [
-      ZodObject<
-        {
-          schedules: ZodArray<
-            ZodObject<
-              {
-                scheduleId: ZodString;
-                installationId: ZodString;
-                workflowId: ZodString;
-                triggerId: ZodString;
-                cron: ZodObject<
-                  {
-                    expression: ZodString;
-                    timeZone: ZodString;
-                  },
-                  $strict
-                >;
-                nextDueAt: ZodNumber;
-                state: ZodEnum<{
-                  cancelled: "cancelled";
-                  active: "active";
-                  paused: "paused";
-                  finished: "finished";
-                }>;
-                lastError: ZodNullable<ZodString>;
-              },
-              $strict
-            >
-          >;
-          nextCursor: ZodNullable<ZodString>;
-        },
-        $strict
-      >,
-      ZodObject<
-        {
-          error: ZodString;
-        },
-        $strict
-      >,
-    ]
-  >
->;
+const schedulesReplySchema: ZodLazy<ZodUnion<readonly [ZodObject<{
+  schedules: ZodArray<ZodObject<{
+     commit: ZodOptional<ZodString>;
+     bindings: ZodOptional<ZodLazy<ZodRecord<..., ...>>>;
+     delivery: ZodOptional<ZodObject<{
+        agentId: ...;
+        sessionId: ...;
+     }, $strict>>;
+     scheduleId: ZodString;
+     installationId: ZodString;
+     workflowId: ZodString;
+     triggerId: ZodString;
+     cron: ZodObject<{
+        expression: ZodString;
+        timeZone: ZodString;
+     }, $strict>;
+     nextDueAt: ZodNumber;
+     state: ZodEnum<{
+        cancelled: "cancelled";
+        active: "active";
+        paused: "paused";
+        finished: "finished";
+     }>;
+     lastError: ZodNullable<ZodString>;
+  }, $strip>>;
+  nextCursor: ZodNullable<ZodString>;
+}, $strict>, ZodObject<{
+  error: ZodString;
+}, $strict>]>>;
 ```
 
 One bounded installation page; continue strictly after nextCursor.
@@ -2089,40 +2084,28 @@ Event-trigger admission or its refusal details.
 ### eventTriggersReplySchema
 
 ```ts
-const eventTriggersReplySchema: ZodLazy<
-  ZodUnion<
-    readonly [
-      ZodObject<
-        {
-          eventTriggers: ZodArray<
-            ZodObject<
-              {
-                eventTriggerId: ZodString;
-                workflowId: ZodString;
-                triggerId: ZodString;
-                emitterInstallationId: ZodString;
-                event: ZodString;
-                state: ZodEnum<{
-                  active: "active";
-                  paused: "paused";
-                }>;
-                lastError: ZodNullable<ZodString>;
-              },
-              $strict
-            >
-          >;
-        },
-        $strict
-      >,
-      ZodObject<
-        {
-          error: ZodString;
-        },
-        $strict
-      >,
-    ]
-  >
->;
+const eventTriggersReplySchema: ZodLazy<ZodUnion<readonly [ZodObject<{
+  eventTriggers: ZodArray<ZodObject<{
+     commit: ZodOptional<ZodString>;
+     bindings: ZodOptional<ZodLazy<ZodRecord<..., ...>>>;
+     delivery: ZodOptional<ZodObject<{
+        agentId: ...;
+        sessionId: ...;
+     }, $strict>>;
+     eventTriggerId: ZodString;
+     workflowId: ZodString;
+     triggerId: ZodString;
+     emitterInstallationId: ZodString;
+     event: ZodString;
+     state: ZodEnum<{
+        active: "active";
+        paused: "paused";
+     }>;
+     lastError: ZodNullable<ZodString>;
+  }, $strip>>;
+}, $strict>, ZodObject<{
+  error: ZodString;
+}, $strict>]>>;
 ```
 
 Visible event-trigger rows with emitter, event and current state.

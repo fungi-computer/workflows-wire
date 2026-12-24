@@ -109,9 +109,16 @@ export const publishedDocument = document.extend({
   version: z.number().int().positive(),
   digest: z.string().refine(S.is(sha256DigestSchema)),
 });
-/** Draft save result, including revision conflict or validation issues. */
+/**
+ * Draft save result. An incomplete draft is saved too, with the `issues` that
+ * stop it from being published or run; `invalid` was not a storable draft.
+ */
 export const saveReply = z.union([
-  z.strictObject({ kind: z.literal("saved"), revision: revisionSchema }),
+  z.strictObject({
+    kind: z.literal("saved"),
+    revision: revisionSchema,
+    issues: z.array(issueSchema).optional(),
+  }),
   z.strictObject({
     kind: z.literal("conflict"),
     current: draftDocument.nullable(),

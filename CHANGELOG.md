@@ -1,5 +1,18 @@
 # @fungi.computer/workflows-wire
 
+## 0.7.120
+
+### Patch Changes
+
+- Changes since 0.7.119:
+
+  - fix(trellis): save a workflow draft that is not finished yet
+
+- Updated dependencies
+  - @fungi.computer/braid@0.9.23
+  - @fungi.computer/agar@0.49.5
+  - @fungi.computer/puffball@0.26.15
+
 ## 0.7.119
 
 ### Patch Changes
