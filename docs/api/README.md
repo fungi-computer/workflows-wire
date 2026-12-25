@@ -112,6 +112,16 @@ input.
 
 ---
 
+### WebhookControlReply
+
+```ts
+type WebhookControlReply = z.output<typeof webhookControlReplySchema>;
+```
+
+The host's answer to one webhook control.
+
+---
+
 ### WorkflowDraft
 
 ```ts
@@ -161,6 +171,36 @@ const scheduleListInputSchema: z.ZodObject<
 ```
 
 Installation-scoped keyset read; the default and ceiling bound one reply.
+
+---
+
+### workflowBindingResults
+
+```ts
+const workflowBindingResults: object;
+```
+
+The one reply vocabulary decoded by both the Oyster frame and Hub App shard.
+
+#### Type Declaration
+
+| Name                                                          | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Default value               |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| <a id="property-catalog"></a> `catalog`                       | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `apps`: `ZodArray`\<`ZodLazy`\<`ZodObject`\<\{ `installationId`: `ZodString`; `appId`: `ZodString`; `displayName`: `ZodString`; `icon`: `ZodOptional`\<...\>; `capabilities`: `ZodOptional`\<...\>; `workflowPublishGranted`: `ZodOptional`\<...\>; `workflowRunGranted`: `ZodOptional`\<...\>; `methods`: `ZodRecord`\<..., ...\>; `events`: `ZodOptional`\<...\>; \}, `$strict`\>\>\>; \}, `$strict`\>, `ZodObject`\<\{ `app`: `ZodLazy`\<`ZodObject`\<\{ `installationId`: `ZodString`; `appId`: `ZodString`; `displayName`: `ZodString`; `icon`: `ZodOptional`\<`ZodString`\>; `capabilities`: `ZodOptional`\<`ZodArray`\<...\>\>; `workflowPublishGranted`: `ZodOptional`\<`ZodBoolean`\>; `workflowRunGranted`: `ZodOptional`\<`ZodBoolean`\>; `methods`: `ZodRecord`\<`ZodString`, `ZodJSONSchema`\>; `events`: `ZodOptional`\<`ZodRecord`\<..., ...\>\>; \}, `$strict`\>\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `catalogReplySchema`        |
+| <a id="property-rungraph"></a> `runGraph`                     | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `kind`: `ZodEnum`\<\{ `started`: `"started"`; `replay`: `"replay"`; `conflict`: `"conflict"`; \}\>; `runId`: `ZodString`; `planDigest`: `ZodString`; \}, `$strict`\>, `ZodObject`\<\{ `kind`: `ZodLiteral`\<`"invalid"`\>; `issues`: `ZodArray`\<`ZodLazy`\<`ZodObject`\<\{ `code`: `ZodString`; `message`: `ZodString`; `graph`: `ZodOptional`\<...\>; `node`: `ZodOptional`\<...\>; `trigger`: `ZodOptional`\<...\>; `port`: `ZodOptional`\<...\>; `edge`: `ZodOptional`\<...\>; \}, `$strip`\>\>\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `runReply`                  |
+| <a id="property-graphstatus"></a> `graphStatus`               | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `runId`: `ZodString`; `planDigest`: `ZodString`; `outcome`: `ZodEnum`\<\{ `cancelled`: `"cancelled"`; `terminal`: `"terminal"`; `active`: `"active"`; \}\>; `title`: `ZodString`; `input`: `ZodRecord`\<`ZodString`, `ZodJSONSchema`\>; `events`: `ZodArray`\<`ZodRecord`\<`ZodString`, `ZodJSONSchema`\>\>; `reviews`: `ZodArray`\<`ZodRecord`\<`ZodString`, `ZodJSONSchema`\>\>; `status`: `ZodString`; `output`: `ZodJSONSchema`; `error`: `ZodJSONSchema`; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | `statusReply`               |
+| <a id="property-cancel"></a> `cancel`                         | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `kind`: `ZodEnum`\<\{ `cancelled`: `"cancelled"`; `terminal`: `"terminal"`; \}\>; \}, `$strict`\>, `ZodObject`\<\{ `kind`: `ZodLiteral`\<`"refused"`\>; `reason`: `ZodLiteral`\<`"denied"`\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `cancelReplySchema`         |
+| <a id="property-answerreview"></a> `answerReview`             | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `result`: `ZodEnum`\<\{ `invalid`: `"invalid"`; `denied`: `"denied"`; `accepted`: `"accepted"`; `not_waiting`: `"not_waiting"`; \}\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | `answerReviewReply`         |
+| <a id="property-armschedule"></a> `armSchedule`               | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `kind`: `ZodLiteral`\<`"armed"`\>; `scheduleId`: `ZodString`; \}, `$strict`\>, `ZodObject`\<\{ `kind`: `ZodLiteral`\<`"refused"`\>; `reason`: `ZodString`; `issues`: `ZodOptional`\<`ZodArray`\<`ZodJSONSchema`\>\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | `scheduleArmReplySchema`    |
+| <a id="property-disarmschedule"></a> `disarmSchedule`         | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `kind`: `ZodEnum`\<\{ `disarmed`: `"disarmed"`; `not_found`: `"not_found"`; \}\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | `triggerDisarmReplySchema`  |
+| <a id="property-pauseschedule"></a> `pauseSchedule`           | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `kind`: `ZodEnum`\<\{ `not_found`: `"not_found"`; `paused`: `"paused"`; \}\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `schedulePauseReplySchema`  |
+| <a id="property-resumeschedule"></a> `resumeSchedule`         | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `kind`: `ZodEnum`\<\{ `not_found`: `"not_found"`; `resumed`: `"resumed"`; \}\>; \}, `$strict`\>, `ZodObject`\<\{ `kind`: `ZodLiteral`\<`"refused"`\>; `reason`: `ZodString`; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | `scheduleResumeReplySchema` |
+| <a id="property-schedules"></a> `schedules`                   | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `schedules`: `ZodArray`\<`ZodObject`\<\{ `commit`: `ZodOptional`\<`ZodString`\>; `bindings`: `ZodOptional`\<`ZodLazy`\<...\>\>; `delivery`: `ZodOptional`\<`ZodObject`\<..., ...\>\>; `scheduleId`: `ZodString`; `installationId`: `ZodString`; `workflowId`: `ZodString`; `triggerId`: `ZodString`; `cron`: `ZodObject`\<\{ `expression`: ...; `timeZone`: ...; \}, `$strict`\>; `nextDueAt`: `ZodNumber`; `state`: `ZodEnum`\<\{ `cancelled`: ...; `active`: ...; `paused`: ...; `finished`: ...; \}\>; `lastError`: `ZodNullable`\<`ZodString`\>; \}, `$strip`\>\>; `nextCursor`: `ZodNullable`\<`ZodString`\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | `schedulesReplySchema`      |
+| <a id="property-armeventtrigger"></a> `armEventTrigger`       | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `kind`: `ZodLiteral`\<`"armed"`\>; `eventTriggerId`: `ZodString`; \}, `$strict`\>, `ZodObject`\<\{ `kind`: `ZodLiteral`\<`"refused"`\>; `reason`: `ZodString`; `issues`: `ZodOptional`\<`ZodArray`\<`ZodJSONSchema`\>\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | `eventArmReplySchema`       |
+| <a id="property-disarmeventtrigger"></a> `disarmEventTrigger` | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `kind`: `ZodEnum`\<\{ `disarmed`: `"disarmed"`; `not_found`: `"not_found"`; \}\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | `triggerDisarmReplySchema`  |
+| <a id="property-eventtriggers"></a> `eventTriggers`           | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `eventTriggers`: `ZodArray`\<`ZodObject`\<\{ `commit`: `ZodOptional`\<`ZodString`\>; `bindings`: `ZodOptional`\<`ZodLazy`\<...\>\>; `delivery`: `ZodOptional`\<`ZodObject`\<..., ...\>\>; `eventTriggerId`: `ZodString`; `workflowId`: `ZodString`; `triggerId`: `ZodString`; `emitterInstallationId`: `ZodString`; `event`: `ZodString`; `state`: `ZodEnum`\<\{ `active`: ...; `paused`: ...; \}\>; `lastError`: `ZodNullable`\<`ZodString`\>; \}, `$strip`\>\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | `eventTriggersReplySchema`  |
+| <a id="property-webhookcontrol"></a> `webhookControl`         | `ZodUnion`\<readonly \[`ZodObject`\<\{ `kind`: `ZodLiteral`\<`"kept"`\>; `bindingId`: `ZodString`; `url`: `ZodURL`; \}, `$strict`\>, `ZodObject`\<\{ `kind`: `ZodLiteral`\<`"created"`\>; `bindingId`: `ZodString`; `installationId`: `ZodString`; `secret`: `ZodString`; `url`: `ZodURL`; \}, `$strict`\>, `ZodObject`\<\{ `kind`: `ZodLiteral`\<`"rotated"`\>; `secret`: `ZodNullable`\<`ZodString`\>; \}, `$strict`\>, `ZodObject`\<\{ `kind`: `ZodEnum`\<\{ `revoked`: `"revoked"`; `retired`: `"retired"`; \}\>; \}, `$strict`\>, `ZodObject`\<\{ `kind`: `ZodLiteral`\<`"refused"`\>; `reason`: `ZodOptional`\<`ZodString`\>; \}, `$strict`\>, `ZodObject`\<\{ `bindings`: `ZodArray`\<`ZodObject`\<\{ `bindingId`: `ZodString`; `installationId`: `ZodString`; `workflowId`: `ZodString`; `triggerId`: `ZodString`; `commit`: `ZodString`; `bindings`: `ZodRecord`\<`ZodLazy`\<`ZodString`\>, `ZodUnion`\<readonly \[..., ...\]\>\>; `delivery`: `ZodOptional`\<`ZodObject`\<\{ `agentId`: ...; `sessionId`: ...; \}, `$strict`\>\>; `verifier`: `ZodEnum`\<\{ `fungi-v1`: `"fungi-v1"`; `github`: `"github"`; `standard-webhooks`: `"standard-webhooks"`; \}\>; `creator`: `ZodString`; `generation`: `ZodNumber`; `previousExpiresAt`: `ZodNullable`\<`ZodNumber`\>; `url`: `ZodURL`; `lastDelivery`: `ZodNullable`\<`ZodObject`\<\{ `deliveryId`: ...; `eventId`: ...; `bindingId`: ...; `status`: ...; `reason`: ...; `runId`: ...; `receivedAt`: ...; \}, `$strict`\>\>; \}, `$strict`\>\>; `next`: `ZodNullable`\<`ZodString`\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; `reason`: `ZodOptional`\<`ZodString`\>; \}, `$strict`\>\]\> | `webhookControlReplySchema` |
+| <a id="property-runs"></a> `runs`                             | `ZodLazy`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `runs`: `ZodArray`\<`ZodUnion`\<readonly \[`ZodObject`\<\{ `runId`: ...; `workflowId`: ...; `commit`: ...; `source`: ...; `triggerId`: ...; `webhookDelivery`: ...; `initiatedBy`: ...; `startedAt`: ...; \}, `$strict`\>, `ZodObject`\<\{ `runId`: ...; `workflowId`: ...; `draftRevision`: ...; `source`: ...; `initiatedBy`: ...; `startedAt`: ...; \}, `$strict`\>\]\>\>; \}, `$strict`\>, `ZodObject`\<\{ `error`: `ZodString`; \}, `$strict`\>\]\>\>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `runsReplySchema`           |
 
 ---
 
@@ -1920,6 +1960,16 @@ const publishedRunRowSchema: ZodObject<
       key: "key";
     }>;
     triggerId: ZodOptional<ZodString>;
+    webhookDelivery: ZodOptional<
+      ZodObject<
+        {
+          deliveryId: ZodString;
+          eventId: ZodString;
+          bindingId: ZodString;
+        },
+        $strict
+      >
+    >;
     initiatedBy: ZodLazy<
       ZodUnion<
         readonly [
@@ -2025,6 +2075,7 @@ const runsReplySchema: ZodLazy<ZodUnion<readonly [ZodObject<{
      commit: ZodString;
      source: ZodEnum<...>;
      triggerId: ZodOptional<...>;
+     webhookDelivery: ZodOptional<...>;
      initiatedBy: ZodLazy<...>;
      startedAt: ZodNumber;
    }, $strict>, ZodObject<{
@@ -2130,6 +2181,68 @@ neither registers a repository nor selects or runs a Computer.
 
 ---
 
+### repositoryAppRefusalSchema
+
+```ts
+const repositoryAppRefusalSchema: Struct<{
+  error: String;
+}>;
+```
+
+A host's plain sentence for a repository lookup or registration it refused.
+
+---
+
+### hubRepositoryAppReplySchema
+
+```ts
+const hubRepositoryAppReplySchema: NullOr<
+  Union<
+    readonly [
+      Struct<{
+        appId: refine<AppId, String>;
+        installationId: String;
+        callerAppId: refine<AppId, String>;
+        callerSourceRevision: refine<SourceRevision, String>;
+        installUrl: String;
+      }>,
+      Struct<{
+        error: String;
+      }>,
+    ]
+  >
+>;
+```
+
+The Hub's answer to `APPS.repository`: null for a repository that is no App, the
+App with the Hub page that builds and installs it, or why it cannot say.
+
+---
+
+### hubAppRegisterReplySchema
+
+```ts
+const hubAppRegisterReplySchema: Struct<{
+  status: Int;
+  body: Union<
+    readonly [
+      Struct<{
+        appId: refine<AppId, String>;
+        sourceRevision: refine<SourceRevision, String>;
+      }>,
+      Struct<{
+        error: String;
+      }>,
+    ]
+  >;
+}>;
+```
+
+The Hub's answer to `APPS.register`: the App a repository now is, or a status
+and sentence the caller shows as is.
+
+---
+
 ### runsInputSchema
 
 ```ts
@@ -2162,6 +2275,11 @@ const runListItemSchema: ZodLazy<ZodUnion<readonly [ZodObject<{
      key: "key";
   }>;
   triggerId: ZodOptional<ZodString>;
+  webhookDelivery: ZodOptional<ZodObject<{
+     deliveryId: ZodString;
+     eventId: ZodString;
+     bindingId: ZodString;
+  }, $strict>>;
   initiatedBy: ZodLazy<ZodUnion<readonly [ZodObject<{
      kind: ZodLiteral<...>;
      memberId: ZodString;
@@ -2418,6 +2536,169 @@ const triggerListInputSchema: ZodObject<{}, $strict>;
 ```
 
 Trigger listing takes no caller-supplied filters.
+
+---
+
+### webhookVerifierSchema
+
+```ts
+const webhookVerifierSchema: ZodEnum<{
+  fungi-v1: "fungi-v1";
+  github: "github";
+  standard-webhooks: "standard-webhooks";
+}>;
+```
+
+Signed sender contracts supported by the shared Workflow ingress.
+
+---
+
+### webhookControlInputSchema
+
+```ts
+const webhookControlInputSchema: ZodDiscriminatedUnion<[ZodObject<{
+  operation: ZodLiteral<"create">;
+  target: ZodObject<{
+     workflowId: ZodString;
+     commit: ZodString;
+     triggerId: ZodString;
+     bindings: ZodRecord<ZodLazy<ZodString>, ZodUnion<readonly [ZodString, ZodLazy<ZodObject<..., ...>>]>>;
+     delivery: ZodOptional<ZodObject<{
+        agentId: ZodString;
+        sessionId: ZodString;
+     }, $strict>>;
+     digest: ZodString & ZodType<string & object, string, $ZodTypeInternals<string & object, string>>;
+  }, $strict>;
+  verifier: ZodEnum<{
+     fungi-v1: "fungi-v1";
+     github: "github";
+     standard-webhooks: "standard-webhooks";
+  }>;
+}, $strict>, ZodObject<{
+  operation: ZodEnum<{
+     rotate: "rotate";
+     retirePrevious: "retirePrevious";
+     revoke: "revoke";
+  }>;
+  bindingId: ZodString;
+}, $strict>, ZodObject<{
+  operation: ZodLiteral<"list">;
+  after: ZodOptional<ZodString>;
+}, $strict>], "operation">;
+```
+
+App publication facts; the host supplies installation, actor and Computer.
+
+---
+
+### webhookBindingSchema
+
+```ts
+const webhookBindingSchema: ZodObject<{
+  bindingId: ZodString;
+  installationId: ZodString;
+  workflowId: ZodString;
+  triggerId: ZodString;
+  commit: ZodString;
+  bindings: ZodRecord<ZodLazy<ZodString>, ZodUnion<readonly [ZodString, ZodLazy<ZodObject<{
+     kind: ZodLiteral<"team-source">;
+  }, $strict>>]>>;
+  delivery: ZodOptional<ZodObject<{
+     agentId: ZodString;
+     sessionId: ZodString;
+  }, $strict>>;
+  verifier: ZodEnum<{
+     fungi-v1: "fungi-v1";
+     github: "github";
+     standard-webhooks: "standard-webhooks";
+  }>;
+  creator: ZodString;
+  generation: ZodNumber;
+  previousExpiresAt: ZodNullable<ZodNumber>;
+  url: ZodURL;
+  lastDelivery: ZodNullable<ZodObject<{
+     deliveryId: ZodString;
+     eventId: ZodString;
+     bindingId: ZodString;
+     status: ZodEnum<{
+        refused: "refused";
+        ignored: "ignored";
+        started: "started";
+     }>;
+     reason: ZodNullable<ZodString>;
+     runId: ZodNullable<ZodString>;
+     receivedAt: ZodNumber;
+  }, $strict>>;
+}, $strict>;
+```
+
+Secret-free webhook registration and its exact published target.
+
+---
+
+### webhookControlReplySchema
+
+```ts
+const webhookControlReplySchema: ZodUnion<readonly [ZodObject<{
+  kind: ZodLiteral<"kept">;
+  bindingId: ZodString;
+  url: ZodURL;
+}, $strict>, ZodObject<{
+  kind: ZodLiteral<"created">;
+  bindingId: ZodString;
+  installationId: ZodString;
+  secret: ZodString;
+  url: ZodURL;
+}, $strict>, ZodObject<{
+  kind: ZodLiteral<"rotated">;
+  secret: ZodNullable<ZodString>;
+}, $strict>, ZodObject<{
+  kind: ZodEnum<{
+     revoked: "revoked";
+     retired: "retired";
+  }>;
+}, $strict>, ZodObject<{
+  kind: ZodLiteral<"refused">;
+  reason: ZodOptional<ZodString>;
+}, $strict>, ZodObject<{
+  bindings: ZodArray<ZodObject<{
+     bindingId: ZodString;
+     installationId: ZodString;
+     workflowId: ZodString;
+     triggerId: ZodString;
+     commit: ZodString;
+     bindings: ZodRecord<ZodLazy<ZodString>, ZodUnion<readonly [ZodString, ZodLazy<...>]>>;
+     delivery: ZodOptional<ZodObject<{
+        agentId: ZodString;
+        sessionId: ZodString;
+     }, $strict>>;
+     verifier: ZodEnum<{
+        fungi-v1: "fungi-v1";
+        github: "github";
+        standard-webhooks: "standard-webhooks";
+     }>;
+     creator: ZodString;
+     generation: ZodNumber;
+     previousExpiresAt: ZodNullable<ZodNumber>;
+     url: ZodURL;
+     lastDelivery: ZodNullable<ZodObject<{
+        deliveryId: ZodString;
+        eventId: ZodString;
+        bindingId: ZodString;
+        status: ZodEnum<...>;
+        reason: ZodNullable<...>;
+        runId: ZodNullable<...>;
+        receivedAt: ZodNumber;
+     }, $strict>>;
+  }, $strict>>;
+  next: ZodNullable<ZodString>;
+}, $strict>, ZodObject<{
+  error: ZodString;
+  reason: ZodOptional<ZodString>;
+}, $strict>]>;
+```
+
+Only create and rotate can disclose a newly generated signing key.
 
 ---
 

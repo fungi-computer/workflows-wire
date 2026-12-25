@@ -370,6 +370,14 @@ export const publishedRunRowSchema = z.strictObject({
   source: workflowRunSourceSchema.exclude(["test"]),
   /** Published trigger that initiated the run, when applicable. */
   triggerId: id.optional(),
+  /** Verified external delivery identity recorded atomically with the run. */
+  webhookDelivery: z
+    .strictObject({
+      deliveryId: id,
+      eventId: z.string().min(1).max(1024),
+      bindingId: id,
+    })
+    .optional(),
   /** Host-admitted initiating principal and grantor. */
   initiatedBy: workflowRunInitiatedBySchema,
   /** Run start timestamp. */

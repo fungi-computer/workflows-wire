@@ -1,5 +1,26 @@
 # @fungi.computer/workflows-wire
 
+## 0.8.0
+
+### Minor Changes
+
+- Changes since 0.7.122:
+
+  - fix(workflows): keep a team's alarm free of webhook setup
+  - fix(trellis): say why a webhook change was refused
+  - fix(oyster): tell a package.json's text from a too large one
+  - fix(hub): let a project's App answer reach Bonsai
+  - feat(trellis): receive signed workflow webhooks
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/agar@0.51.0
+  - @fungi.computer/braid@0.10.0
+  - @fungi.computer/puffball@0.28.0
+
 ## 0.7.122
 
 ### Patch Changes

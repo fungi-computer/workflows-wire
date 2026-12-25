@@ -2,6 +2,8 @@
   "expectedTarballFiles": [
     "package/LICENSE",
     "package/README.md",
+    "package/dist/binding-contracts.d.ts",
+    "package/dist/binding-contracts.js",
     "package/dist/index.d.ts",
     "package/dist/index.js",
     "package/dist/library-contracts.d.ts",
@@ -18,6 +20,8 @@
     "package/dist/run-ids.js",
     "package/dist/trigger-contracts.d.ts",
     "package/dist/trigger-contracts.js",
+    "package/dist/webhook-contracts.d.ts",
+    "package/dist/webhook-contracts.js",
     "package/dist/workflow-repository.d.ts",
     "package/dist/workflow-repository.js",
     "package/docs/api/README.md",
