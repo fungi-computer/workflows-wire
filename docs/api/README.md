@@ -624,6 +624,7 @@ const draftHeadRead: ZodNullable<ZodObject<{
      at: ZodNumber;
   }, $strict>>;
   liveVersion: ZodNullable<ZodNumber>;
+  beforeAgent: ZodOptional<ZodNumber>;
 }, $strict>>;
 ```
 
@@ -2163,6 +2164,23 @@ Visible event-trigger rows with emitter, event and current state.
 
 ---
 
+### armNeedsComputer
+
+```ts
+const armNeedsComputer: object;
+```
+
+Why a trigger cannot be armed while its caller has no Computer selected.
+
+#### Type Declaration
+
+| Name                                      | Type                                                 | Default value                                        |
+| ----------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| <a id="property-schedule"></a> `schedule` | `"Select a Computer before arming a schedule"`       | `"Select a Computer before arming a schedule"`       |
+| <a id="property-event"></a> `event`       | `"Select a Computer before arming an event trigger"` | `"Select a Computer before arming an event trigger"` |
+
+---
+
 ### repositoryWorkflowSourceSchema
 
 ```ts
@@ -2908,6 +2926,27 @@ App's original row.
 #### Returns
 
 `PublishedDefinitionPort`\<[`WorkflowPublishedDefinitionContext`](#workflowpublisheddefinitioncontext)\>
+
+---
+
+### movesPublishedWorkflows()
+
+```ts
+function movesPublishedWorkflows(push): boolean;
+```
+
+Whether an accepted push may have changed what is published, so every armed
+trigger's commit must be looked up again.
+
+#### Parameters
+
+| Parameter | Type                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------- |
+| `push`    | `Readonly`\<\{ `repository`: `string`; `updates`: readonly `Readonly`\<\{ `ref`: `string`; \}\>[]; \}\> |
+
+#### Returns
+
+`boolean`
 
 ---
 

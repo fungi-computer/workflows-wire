@@ -1,5 +1,6 @@
 import { contentDigest, type WorkflowDefinition } from "@fungi.computer/braid";
 import * as Schema from "effect/Schema";
+import { workflowLibraryRepository } from "./workflow-repository.js";
 import type {
   PublishedDefinitionPort,
   WorkflowPublicationContext,
@@ -52,3 +53,25 @@ export function createWorkflowPublishedDefinitionPort(
     },
   };
 }
+
+/**
+ * Whether an accepted push may have changed what is published, so every armed
+ * trigger's commit must be looked up again.
+ */
+export function movesPublishedWorkflows(
+  push: Readonly<{
+    repository: string;
+    updates: readonly Readonly<{ ref: string }>[];
+  }>,
+): boolean {
+  return (
+    push.repository === workflowLibraryRepository &&
+    push.updates.some((update) => update.ref === "refs/heads/main")
+  );
+}
+
+/** Why a trigger cannot be armed while its caller has no Computer selected. */
+export const armNeedsComputer = {
+  schedule: "Select a Computer before arming a schedule",
+  event: "Select a Computer before arming an event trigger",
+} as const;

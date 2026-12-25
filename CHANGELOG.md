@@ -1,5 +1,25 @@
 # @fungi.computer/workflows-wire
 
+## 0.8.1
+
+### Patch Changes
+
+- Changes since 0.8.0:
+
+  - fix: type and doc the shared owners the two hosts now call
+  - fix: give oyster and the hub one owner where they behaved differently
+  - fix(trellis): undo only the agent's draft changes
+  - fix(workflows-wire): drop a release process note from the README
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/agar@0.52.0
+  - @fungi.computer/braid@0.10.1
+  - @fungi.computer/cairn@0.1.3
+  - @fungi.computer/puffball@0.29.0
+
 ## 0.8.0
 
 ### Minor Changes

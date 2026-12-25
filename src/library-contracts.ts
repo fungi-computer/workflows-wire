@@ -150,6 +150,11 @@ export const draftHeadRead = z
       )
       .max(100),
     liveVersion: z.number().int().positive().nullable(),
+    /**
+     * The revision Undo restores without losing a person's edits: the draft
+     * before the Agent's saves. Absent when a person saved after them.
+     */
+    beforeAgent: z.number().int().positive().optional(),
   })
   .nullable();
 /** Share review listing Git access, write/external nodes and trigger configuration. */
