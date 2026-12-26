@@ -1,5 +1,13 @@
 # @fungi.computer/workflows-wire
 
+## 0.8.4
+
+### Patch Changes
+
+- Updated dependencies
+  - @fungi.computer/agar@0.54.1
+  - @fungi.computer/braid@0.10.4
+
 ## 0.8.3
 
 ### Patch Changes
