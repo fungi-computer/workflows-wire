@@ -233,7 +233,12 @@ export const shareExportReply = z.lazy(() =>
       bytes: z.string(),
       sha256: z.string().refine(S.is(sha256DigestSchema)),
     }),
-    z.strictObject({ kind: z.enum(["not_found", "too_large"]) }),
+    z.strictObject({ kind: z.literal("not_found") }),
+    z.strictObject({
+      kind: z.literal("too_large"),
+      size: z.number().int().positive(),
+      limit: z.number().int().positive(),
+    }),
   ]),
 );
 /** Mint and validate identities for asynchronous Workflow publication attempts. */

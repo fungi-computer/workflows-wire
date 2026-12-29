@@ -861,10 +861,15 @@ const shareExportReply: ZodLazy<
       >,
       ZodObject<
         {
-          kind: ZodEnum<{
-            not_found: "not_found";
-            too_large: "too_large";
-          }>;
+          kind: ZodLiteral<"not_found">;
+        },
+        $strict
+      >,
+      ZodObject<
+        {
+          kind: ZodLiteral<"too_large">;
+          size: ZodNumber;
+          limit: ZodNumber;
         },
         $strict
       >,

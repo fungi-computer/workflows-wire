@@ -1,5 +1,20 @@
 # @fungi.computer/workflows-wire
 
+## 0.8.17
+
+### Patch Changes
+
+- Changes since 0.8.16:
+
+  - fix(hub): keep the large body limit for a signed-in member's own call
+
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/agar@0.59.5
+  - @fungi.computer/braid@0.10.17
+  - @fungi.computer/puffball@0.30.4
+
 ## 0.8.16
 
 ### Patch Changes
